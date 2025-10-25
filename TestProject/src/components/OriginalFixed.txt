@@ -1,0 +1,35 @@
+import type { RestaurantInfo } from "../data/restaurantInfo";
+
+type Props = {
+    restaurantInfo : RestaurantInfo;
+}
+
+const RestaurantCard = ({restaurantInfo}: Props) => {
+    return (
+        <div className="flex flex-col w-full rounded-lg bg-white shadow-md">
+            <div className="rounded-xl"><img src={restaurantInfo.image} className="rounded-lg"/></div>
+            <section className="flex flex-col p-5">
+                <h1 
+                className="font-bold text-2xl">{restaurantInfo.name}</h1>
+                <p className="font-semibold text-xl text-red-500">{restaurantInfo.promotion}</p>
+                <p>{restaurantInfo.description}</p>
+                <div className="flex space-x-6 justify-evenly mt-2 mb-2">
+                    <p className="text-gray-400">{restaurantInfo.date}</p>
+                    <p className="text-blue-300">{restaurantInfo.party} Party</p>
+                </div>
+            </section>
+        </div>
+    )
+}
+
+<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 w-full gap-4 justify-items-center">
+          {restaurantInfo.map((r)=> (
+            <div
+            key={r.id}
+            onClick={()=>navigate(`/restaurant/${r.id}`)}
+            className="hover:shadow-xl cursor-pointer ">
+              <RestaurantCard key = {r.id} restaurantInfo={r}/>
+            </div>
+          ))}
+        </div>
+export default RestaurantCard;
